@@ -1,0 +1,25 @@
+{
+  "as_of": "2026-06-02",
+  "cash_usd": 8000,
+  "monthly_budget_available_usd": 1000,
+  "positions": [
+    {
+      "ticker": "AAPL",
+      "market_value_usd": 8000,
+      "sector": "technology",
+      "thesis": "Stable large cap, limited near-term upside"
+    },
+    {
+      "ticker": "NVDA",
+      "market_value_usd": 20000,
+      "sector": "semiconductors",
+      "thesis": "AI leader"
+    },
+    {
+      "ticker": "ZS",
+      "market_value_usd": 0,
+      "sector": "cybersecurity",
+      "thesis": "watchlist"
+    }
+  ]
+}

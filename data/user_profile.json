@@ -1,0 +1,28 @@
+{
+  "base_currency": "USD",
+  "risk_tolerance": "medium",
+  "investment_style": "opportunistic_long_bias",
+  "monthly_budget_usd": 1000,
+  "preferred_horizon": "weeks_to_months",
+  "avoid": [
+    "high_leverage",
+    "options",
+    "unknown_small_caps"
+  ],
+  "allowed_assets": [
+    "stocks",
+    "etfs",
+    "bond_etfs",
+    "cash"
+  ],
+  "goals": [
+    {
+      "name": "long_term_growth",
+      "priority": "high"
+    },
+    {
+      "name": "keep_cash_for_bear_market",
+      "priority": "medium"
+    }
+  ]
+}
