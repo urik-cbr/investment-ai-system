@@ -2,6 +2,13 @@ from typing import Literal
 from pydantic import BaseModel, field_validator
 
 
+class FundingItem(BaseModel):
+    source: Literal["monthly_budget", "trim_position", "sell_position", "cash"]
+    ticker: str | None = None
+    amount_usd: float
+    reason: str | None = None
+
+
 class Recommendation(BaseModel):
     ticker: str
     final_action: Literal["BUY", "SELL", "TRIM", "HOLD", "WAIT", "ADD_TO_WATCHLIST"]
@@ -9,7 +16,7 @@ class Recommendation(BaseModel):
     confidence: int
     risk_level: Literal["low", "medium", "high"]
     time_horizon: str
-    funding_plan: list[str]
+    funding_plan: list[FundingItem]
     main_reason: str
     main_risk: str
     why_not: str
@@ -26,7 +33,7 @@ class Recommendation(BaseModel):
 
     @field_validator("funding_plan")
     @classmethod
-    def funding_plan_not_empty(cls, v: list[str]) -> list[str]:
+    def funding_plan_not_empty(cls, v: list[FundingItem]) -> list[FundingItem]:
         if not v:
             raise ValueError("funding_plan must not be empty")
         return v

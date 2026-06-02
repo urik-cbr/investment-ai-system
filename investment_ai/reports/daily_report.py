@@ -2,7 +2,23 @@ from datetime import date
 from pathlib import Path
 from investment_ai.config.settings import REPORTS_DIR
 from investment_ai.schemas.portfolio import PortfolioSnapshot
-from investment_ai.schemas.recommendation import Recommendation
+from investment_ai.schemas.recommendation import FundingItem, Recommendation
+
+
+def _format_funding_item(item: FundingItem) -> str:
+    match item.source:
+        case "monthly_budget":
+            return f"${item.amount_usd:,.0f} from monthly budget"
+        case "trim_position":
+            label = f"trim {item.ticker}" if item.ticker else "trim position"
+            return f"${item.amount_usd:,.0f} {label}"
+        case "sell_position":
+            label = f"sell {item.ticker}" if item.ticker else "sell position"
+            return f"${item.amount_usd:,.0f} {label}"
+        case "cash":
+            return f"${item.amount_usd:,.0f} from cash"
+        case _:
+            return f"${item.amount_usd:,.0f} {item.source}"
 
 
 def generate_daily_report(
@@ -44,7 +60,7 @@ def generate_daily_report(
             "Funding:",
         ]
         for item in rec.funding_plan:
-            lines.append(f"- {item}")
+            lines.append(f"- {_format_funding_item(item)}")
         lines += [
             "",
             f"Why: {rec.main_reason}",

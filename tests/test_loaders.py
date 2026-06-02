@@ -1,8 +1,10 @@
+import pytest
 from pathlib import Path
 from investment_ai.data.user_profile_loader import load_user_profile
 from investment_ai.data.portfolio_loader import load_portfolio_snapshot
 from investment_ai.reports.daily_report import generate_daily_report
-from investment_ai.schemas.recommendation import Recommendation
+from investment_ai.schemas.recommendation import FundingItem, Recommendation
+from investment_ai.agents.manager import ManagerAgent
 
 SAMPLE_REC = Recommendation(
     ticker="ZS",
@@ -11,7 +13,10 @@ SAMPLE_REC = Recommendation(
     confidence=76,
     risk_level="medium",
     time_horizon="2-8 weeks",
-    funding_plan=["1000 from monthly budget", "1000 trim AAPL"],
+    funding_plan=[
+        FundingItem(source="monthly_budget", amount_usd=1000),
+        FundingItem(source="trim_position", ticker="AAPL", amount_usd=1000, reason="Lower upside."),
+    ],
     main_reason="Large post-earnings drop appears overdone.",
     main_risk="Market may be correctly repricing slower growth.",
     why_not="Recovery may take longer than expected.",
@@ -54,3 +59,11 @@ def test_generate_mock_report(tmp_path: Path):
     assert "BUY" in content
     assert "Large post-earnings drop" in content
     assert "Approve / Reject / Modify" in content
+    assert "monthly budget" in content
+    assert "trim AAPL" in content
+
+
+def test_manager_agent_run_raises_not_implemented():
+    agent = ManagerAgent()
+    with pytest.raises(NotImplementedError):
+        agent.run({})

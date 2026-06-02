@@ -3,7 +3,7 @@ from typing import Any
 from investment_ai.agents.base import BaseAgent
 from investment_ai.data.portfolio_loader import load_portfolio_snapshot
 from investment_ai.reports.daily_report import generate_daily_report
-from investment_ai.schemas.recommendation import Recommendation
+from investment_ai.schemas.recommendation import FundingItem, Recommendation
 from investment_ai.config.settings import REPORTS_DIR
 
 MOCK_RECOMMENDATION = Recommendation(
@@ -14,9 +14,9 @@ MOCK_RECOMMENDATION = Recommendation(
     risk_level="medium",
     time_horizon="2-8 weeks",
     funding_plan=[
-        "1000 from monthly budget",
-        "1000 trim AAPL",
-        "1000 trim quantum positions",
+        FundingItem(source="monthly_budget", amount_usd=1000),
+        FundingItem(source="trim_position", ticker="AAPL", amount_usd=1000, reason="Lower expected near-term upside."),
+        FundingItem(source="trim_position", ticker="QUANTUM_BASKET", amount_usd=1000, reason="Sector currently in hold mode."),
     ],
     main_reason="Large post-earnings drop appears overdone relative to fundamentals.",
     main_risk="The market may be correctly repricing slower growth.",
@@ -32,7 +32,7 @@ class ManagerAgent(BaseAgent):
 
     def run(self, input_data: dict[str, Any]) -> dict[str, Any]:
         # TODO: Phase 4 — wire full agent pipeline (Scanner → Analyst → Technical → Portfolio → Critic → Decision)
-        return {"status": "not_implemented"}
+        raise NotImplementedError("ManagerAgent.run() is not implemented until Phase 4.")
 
     def run_mock_daily_report(self) -> Path:
         snapshot = load_portfolio_snapshot()
